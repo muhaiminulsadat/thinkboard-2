@@ -14,9 +14,12 @@ const NoteCard = ({note, setNotes}) => {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`http://localhost:3000/api/notes/${id}`, {
-        method: "DELETE",
-      });
+      const response = await fetch(
+        `https://thinkboard-2-qq96.onrender.com/api/notes/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
       if (response.ok) {
         setNotes((prevNotes) => {
           return prevNotes.filter((note) => note._id !== id);

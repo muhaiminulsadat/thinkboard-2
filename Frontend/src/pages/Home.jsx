@@ -12,7 +12,9 @@ const Home = () => {
     const fetchNotes = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch("http://localhost:3000/api/notes/");
+        const response = await fetch(
+          "https://thinkboard-2-qq96.onrender.com/api/notes/"
+        );
         if (!response.ok) {
           throw new Error("Failed to fetch notes");
         }
@@ -39,9 +41,7 @@ const Home = () => {
         {isLoading && (
           <div className="text-center text-primary py-10">Loading Notes...</div>
         )}
-        {!isLoading && notes.length === 0 && (
-          <NoNotesFound />
-        )}
+        {!isLoading && notes.length === 0 && <NoNotesFound />}
         {!isLoading && notes.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {notes.map((note) => (

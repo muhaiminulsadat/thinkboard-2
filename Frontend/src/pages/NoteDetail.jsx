@@ -25,7 +25,9 @@ const NoteDetail = () => {
     const fetchNote = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`http://localhost:3000/api/notes/${id}`);
+        const response = await fetch(
+          `https://thinkboard-2-qq96.onrender.com/api/notes/${id}`
+        );
         if (!response.ok) {
           throw new Error("Failed to fetch note");
         }
@@ -53,9 +55,12 @@ const NoteDetail = () => {
     if (!window.confirm("Are you sure you want to delete this note?")) return;
     setSaving(true);
     try {
-      const response = await fetch(`http://localhost:3000/api/notes/${id}`, {
-        method: "DELETE",
-      });
+      const response = await fetch(
+        `https://thinkboard-2-qq96.onrender.com/api/notes/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
       if (!response.ok) {
         throw new Error("Failed to delete note");
       }
@@ -76,16 +81,19 @@ const NoteDetail = () => {
 
     setSaving(true);
     try {
-      const response = await fetch(`http://localhost:3000/api/notes/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title: editedTitle,
-          content: editedContent,
-        }),
-      });
+      const response = await fetch(
+        `https://thinkboard-2-qq96.onrender.com/api/notes/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: editedTitle,
+            content: editedContent,
+          }),
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Failed to update note");

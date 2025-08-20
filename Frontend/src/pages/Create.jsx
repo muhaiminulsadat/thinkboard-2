@@ -20,13 +20,16 @@ const Create = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/api/notes/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({title, content}),
-      });
+      const response = await fetch(
+        "https://thinkboard-2-qq96.onrender.com/api/notes/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({title, content}),
+        }
+      );
       if (response.ok) {
         setTitle("");
         setContent("");
