@@ -1,3 +1,5 @@
+import {Link} from "react-router";
+
 const NoNotesFound = () => {
   return (
     <div>
@@ -58,9 +60,9 @@ const NoNotesFound = () => {
           </span>{" "}
           button to add your first note!
         </p>
-        <a href="/create" className="btn btn-primary btn-wide">
+        <Link to="/create" className="btn btn-primary btn-wide">
           Create Note
-        </a>
+        </Link>
       </div>
     </div>
   );
